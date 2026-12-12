@@ -1,0 +1,41 @@
+/*
+ * Devicetree overlay for Zephyr_OTA_Loader running in slot1_partition (0x1E0000).
+ * Keeps the shared top-of-RTC_FAST_RAM retention block identical to MCUboot and
+ * the slot0 applications so O1 handoffs remain collision-free.
+ */
+
+/ {
+	chosen {
+		zephyr,code-partition = &slot1_partition;
+		zephyr,boot-mode = &boot_mode0;
+	};
+
+	soc {
+		ota_retained_ram: memory@50001fc0 {
+			compatible = "zephyr,memory-region", "mmio-sram";
+			reg = <0x50001fc0 0x40>;
+			zephyr,memory-region = "RetainedMem";
+			status = "okay";
+
+			retainedmem0: retainedmem {
+				compatible = "zephyr,retained-ram";
+				status = "okay";
+				#address-cells = <1>;
+				#size-cells = <1>;
+
+				boot_mode0: boot_mode@0 {
+					compatible = "zephyr,retention";
+					status = "okay";
+					reg = <0x0 0x4>;
+					prefix = [4f 54];
+					checksum = <1>;
+				};
+			};
+		};
+	};
+};
+
+&rtc_fast_ram {
+	reg = <0x50000000 0x1fc0>;
+};
+
