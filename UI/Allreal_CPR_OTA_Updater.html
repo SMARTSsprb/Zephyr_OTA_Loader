@@ -126,6 +126,40 @@ button:disabled{opacity:.42;cursor:not-allowed}
 input.txt,select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card-alt);color:var(--text)}
 input.txt{width:140px}
 .inline-box{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+
+/* Tabs & Hardware Tester */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.tab-btn{background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-weight:700;font-size:13.5px;box-shadow:var(--shadow)}
+.tab-btn.active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.seg{display:inline-flex;background:var(--card-alt);border:1px solid var(--line);border-radius:9px;padding:3px;gap:3px}
+.seg button{padding:5px 11px;font-size:12px;border-radius:7px;background:transparent;color:var(--muted);font-weight:600}
+.seg button.active{background:var(--accent);color:var(--accent-t)}
+.test-note{margin-bottom:12px;padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:var(--card-alt);font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.test-note.ok{border-color:rgba(22,163,74,0.35);background:var(--ok-soft);color:var(--ok)}
+.test-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.test-grid{grid-template-columns:1fr}}
+.tcard{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card-alt);display:flex;flex-direction:column;gap:8px;transition:border-color .15s,background .15s}
+.tcard.pass{border-color:rgba(22,163,74,0.5)}
+.tcard.active-on{background:var(--accent-soft);border-color:var(--accent)}
+.tcard-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tcard-title{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px}
+.tcard-ico{width:32px;height:32px;border-radius:9px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--accent)}
+.tcard.pass .tcard-ico{color:var(--ok);border-color:rgba(22,163,74,0.35)}
+.tcard.pulse-on .tcard-ico{color:#e11d48;animation:pulse .83s infinite}
+.tstatus{font-size:12.5px;font-weight:700;padding:5px 9px;border-radius:8px;background:var(--card);border:1px solid var(--line);display:inline-flex;align-items:center;gap:6px}
+.tstatus.ok{color:var(--ok);border-color:rgba(22,163,74,0.4);background:var(--ok-soft)}
+.tstatus.warn{color:var(--warn);border-color:rgba(217,119,6,0.4);background:var(--warn-soft)}
+.tstatus.err{color:var(--err);border-color:rgba(220,38,38,0.4);background:var(--err-soft)}
+.tstatus.info{color:var(--accent);border-color:rgba(2,132,199,0.4);background:var(--accent-soft)}
+.pad-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tmeta{display:flex;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+.tmeta b{color:var(--text)}
+.tbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.stage-row{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:10.5px}
+.stage-row span{text-align:center;padding:4px 2px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-weight:600}
+.stage-row span.cur{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.stage-row span.cur-ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.stage-row span.cur-err{border-color:var(--err);background:var(--err-soft);color:var(--err)}
 </style>
 </head>
 <body>
@@ -197,6 +231,24 @@ input.txt{width:140px}
     </symbol>
     <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>
+    </symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>
+    </symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9.59 4.59A2 2 0 1111 8H2m10.59 11.41A2 2 0 1014 16H2m15.73-8.27A2.5 2.5 0 1119.5 12H2"/>
+    </symbol>
+    <symbol id="i-pads" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="5" width="8" height="14" rx="2"/><rect x="14" y="5" width="8" height="14" rx="2"/><path d="M10 12h4"/>
+    </symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="4" x2="12" y2="18"/><polyline points="6 12 12 18 18 12"/><line x1="5" y1="21" x2="19" y2="21"/>
+    </symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="6" y="6" width="12" height="12" rx="2"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="6 4 20 12 6 20 6 4"/>
     </symbol>
   </defs>
 </svg>
@@ -286,37 +338,166 @@ input.txt{width:140px}
     </div>
   </div>
 
-  <!-- Firmware Binary Card -->
-  <div class="card">
-    <div class="card-title">
-      <h2><svg class="ico"><use href="#i-upload"/></svg> Firmware Image</h2>
-      <span class="note">Use signed <code>zephyr.signed.bin</code></span>
-    </div>
-    <div class="drop" id="drop">
-      <svg class="ico ico-lg" style="color:var(--accent)"><use href="#i-upload"/></svg>
-      <b>Select Firmware Binary</b>
-      <span>Tap to choose or drop <code>.bin</code> firmware file</span>
-    </div>
-    <input type="file" id="file" accept=".bin" hidden>
-    <div class="meta" id="meta" style="display:none">
-      <div class="meta-item"><span>File</span><b id="fName"></b></div>
-      <div class="meta-item"><span>Size</span><b id="fSize"></b></div>
-      <div class="meta-item"><span>Type</span><b id="fType">–</b></div>
-      <div class="meta-item"><span>Image Ver / Payload</span><b id="fVer">–</b></div>
-    </div>
-    <div class="tag" id="fTag"></div>
+  <!-- Mode Tabs -->
+  <div class="tabs">
+    <button type="button" class="tab-btn active" id="tabBtnOta"><svg class="ico"><use href="#i-upload"/></svg> OTA Updater</button>
+    <button type="button" class="tab-btn" id="tabBtnTest"><svg class="ico"><use href="#i-sliders"/></svg> Hardware Tester <span class="badge ok" id="testReadyDot" style="display:none;margin-left:2px;padding:1px 6px;font-size:10px">Live</span></button>
   </div>
 
-  <!-- Flash Progress Card -->
-  <div class="card">
-    <button id="btnGo" disabled style="width:100%"><svg class="ico"><use href="#i-upload"/></svg> Upload &amp; Update Firmware</button>
-    <div class="bar"><i id="bar"></i></div>
-    <div class="stats"><span id="pct">0%</span><span id="spd"></span><span id="eta"></span></div>
-    <div class="steps" id="steps">
-      <span><svg class="ico ico-sm"><use href="#i-bt"/></svg> 1 Connect</span>
-      <span><svg class="ico ico-sm"><use href="#i-upload"/></svg> 2 Upload</span>
-      <span><svg class="ico ico-sm"><use href="#i-check"/></svg> 3 Verify</span>
-      <span><svg class="ico ico-sm"><use href="#i-power"/></svg> 4 Reboot</span>
+  <!-- OTA Updater Tab -->
+  <div id="tabOta">
+    <!-- Firmware Binary Card -->
+    <div class="card">
+      <div class="card-title">
+        <h2><svg class="ico"><use href="#i-upload"/></svg> Firmware Image</h2>
+        <span class="note">Use signed <code>zephyr.signed.bin</code></span>
+      </div>
+      <div class="drop" id="drop">
+        <svg class="ico ico-lg" style="color:var(--accent)"><use href="#i-upload"/></svg>
+        <b>Select Firmware Binary</b>
+        <span>Tap to choose or drop <code>.bin</code> firmware file</span>
+      </div>
+      <input type="file" id="file" accept=".bin" hidden>
+      <div class="meta" id="meta" style="display:none">
+        <div class="meta-item"><span>File</span><b id="fName"></b></div>
+        <div class="meta-item"><span>Size</span><b id="fSize"></b></div>
+        <div class="meta-item"><span>Type</span><b id="fType">–</b></div>
+        <div class="meta-item"><span>Image Ver / Payload</span><b id="fVer">–</b></div>
+      </div>
+      <div class="tag" id="fTag"></div>
+    </div>
+
+    <!-- Flash Progress Card -->
+    <div class="card">
+      <button id="btnGo" disabled style="width:100%"><svg class="ico"><use href="#i-upload"/></svg> Upload &amp; Update Firmware</button>
+      <div class="bar"><i id="bar"></i></div>
+      <div class="stats"><span id="pct">0%</span><span id="spd"></span><span id="eta"></span></div>
+      <div class="steps" id="steps">
+        <span><svg class="ico ico-sm"><use href="#i-bt"/></svg> 1 Connect</span>
+        <span><svg class="ico ico-sm"><use href="#i-upload"/></svg> 2 Upload</span>
+        <span><svg class="ico ico-sm"><use href="#i-check"/></svg> 3 Verify</span>
+        <span><svg class="ico ico-sm"><use href="#i-power"/></svg> 4 Reboot</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hardware Tester Tab -->
+  <div id="tabTest" style="display:none">
+    <div class="card">
+      <div class="card-title">
+        <h2><svg class="ico"><use href="#i-sliders"/></svg> Sensors &amp; Functionality Tester</h2>
+        <div class="row-start">
+          <div class="seg">
+            <button type="button" id="segManikin" class="active"><svg class="ico ico-sm"><use href="#i-heart"/></svg> Manikin</button>
+            <button type="button" id="segAed"><svg class="ico ico-sm"><use href="#i-zap"/></svg> AED</button>
+          </div>
+          <button type="button" class="sm" id="btnStartAll" disabled><svg class="ico ico-sm"><use href="#i-play"/></svg> Start All</button>
+          <button type="button" class="danger sm" id="btnStopAll" disabled><svg class="ico ico-sm"><use href="#i-stop"/></svg> Stop All</button>
+          <button type="button" class="sec sm" id="btnResetTests"><svg class="ico ico-sm"><use href="#i-refresh"/></svg> Reset</button>
+        </div>
+      </div>
+
+      <div class="test-note" id="testHintBar">
+        <svg class="ico ico-sm"><use href="#i-info"/></svg>
+        <span id="testHintText">Connect to <code>CPR_*</code> or <code>AED_*</code> in Training Mode (NUS) to run live hardware tests.</span>
+      </div>
+
+      <!-- Manikin Sensors Panel -->
+      <div id="panelManikin" class="test-grid">
+        <div class="tcard" id="tcIr">
+          <div class="tcard-head">
+            <div class="tcard-title"><span class="tcard-ico"><svg class="ico"><use href="#i-arrow-down"/></svg></span> IR Detection</div>
+            <span class="badge muted" id="passIr">Pending</span>
+          </div>
+          <div class="tstatus" id="stIr">Waiting for compression...</div>
+          <div class="tmeta">
+            <span>Good: <b id="cntIrGood">0</b></span>
+            <span>Shallow: <b id="cntIrShallow">0</b></span>
+            <span>Recoil Fail: <b id="cntIrFail">0</b></span>
+          </div>
+          <span class="note">Active automatically while connected (<code>0x02</code>). Press chest to test.</span>
+        </div>
+
+        <div class="tcard" id="tcBreath">
+          <div class="tcard-head">
+            <div class="tcard-title"><span class="tcard-ico"><svg class="ico"><use href="#i-wind"/></svg></span> Breath Sensor</div>
+            <span class="badge muted" id="passBreath">Pending</span>
+          </div>
+          <div class="tstatus" id="stBreath">Off / Idle</div>
+          <div class="tmeta"><span>Detections: <b id="cntBreath">0</b></span><span>BMP280 · <code>0x05</code></span></div>
+          <span class="note">Calibrates for ~1 s after clicking Enable (<code>B1</code>).</span>
+          <div class="tbtns">
+            <button type="button" class="sm" id="btnBreathOn" disabled>Enable (B1)</button>
+            <button type="button" class="sec sm" id="btnBreathOff" disabled>Stop (B0)</button>
+          </div>
+        </div>
+
+        <div class="tcard" id="tcPads">
+          <div class="tcard-head">
+            <div class="tcard-title"><span class="tcard-ico"><svg class="ico"><use href="#i-pads"/></svg></span> AED Pad Detection</div>
+            <span class="badge muted" id="passPads">Pending</span>
+          </div>
+          <div class="pad-row">
+            <div class="tstatus" id="stPadChest">Chest: –</div>
+            <div class="tstatus" id="stPadHip">Hip: –</div>
+          </div>
+          <div class="tmeta"><span>Hall 49E · <code>0x07</code> / <code>0x08</code></span></div>
+          <span class="note">Keep both pads detached before Enable (<code>A1</code> calibrates zero).</span>
+          <div class="tbtns">
+            <button type="button" class="sm" id="btnPadsOn" disabled>Enable (A1)</button>
+            <button type="button" class="sec sm" id="btnPadsOff" disabled>Stop (A0)</button>
+          </div>
+        </div>
+
+        <div class="tcard" id="tcHeart">
+          <div class="tcard-head">
+            <div class="tcard-title"><span class="tcard-ico"><svg class="ico"><use href="#i-heart"/></svg></span> Vibrator / Heart</div>
+            <span class="badge muted" id="passHeart">Pending</span>
+          </div>
+          <div class="tstatus" id="stHeart">Stopped (0)</div>
+          <div class="tmeta"><span>Pulse: <b>72 bpm</b></span><span>Echo: <code>0x06</code></span></div>
+          <span class="note">Starts/stops haptic motor pulse feedback (<code>H1</code> / <code>H0</code>).</span>
+          <div class="tbtns">
+            <button type="button" class="sm" id="btnHeartOn" disabled>Start (H1)</button>
+            <button type="button" class="sec sm" id="btnHeartOff" disabled>Stop (H0)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- AED Controls Panel -->
+      <div id="panelAed" class="test-grid" style="display:none">
+        <div class="tcard" id="tcAedPwr">
+          <div class="tcard-head">
+            <div class="tcard-title"><span class="tcard-ico"><svg class="ico"><use href="#i-power"/></svg></span> Power Button (GPIO 6)</div>
+            <span class="badge muted" id="passAedPwr">Pending</span>
+          </div>
+          <div class="tstatus" id="stAedPwr">Disabled (0)</div>
+          <div class="tmeta"><span>Presses: <b id="cntAedPwr">0</b></span><span>Packet: <code>0x09</code></span></div>
+          <span class="note">Click Enable (<code>P1</code>), then press the physical Power button.</span>
+          <div class="tbtns">
+            <button type="button" class="sm" id="btnAedP1" disabled>Enable (P1)</button>
+            <button type="button" class="sec sm" id="btnAedP0" disabled>Disable (P0)</button>
+          </div>
+        </div>
+
+        <div class="tcard" id="tcAedShk">
+          <div class="tcard-head">
+            <div class="tcard-title"><span class="tcard-ico"><svg class="ico"><use href="#i-zap"/></svg></span> Shock Button (GPIO 9)</div>
+            <span class="badge muted" id="passAedShk">Pending</span>
+          </div>
+          <div class="tstatus" id="stAedShk">Disabled (0)</div>
+          <div class="stage-row" id="shkStages">
+            <span class="cur">0 Off</span><span>1 Wait</span><span>2 Armed</span><span>3 Done</span>
+          </div>
+          <div class="tmeta"><span>Triggers: <b id="cntAedShk">0</b></span><span>Packet: <code>0x0A</code></span></div>
+          <span class="note">Enable (<code>S1</code>), press physical Shock, then send <code>S2</code> while Armed.</span>
+          <div class="tbtns">
+            <button type="button" class="sm" id="btnAedS1" disabled>Enable (S1)</button>
+            <button type="button" class="warn sm" id="btnAedS2" disabled>Deliver (S2)</button>
+            <button type="button" class="sec sm" id="btnAedS0" disabled>Disable (S0)</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -370,6 +551,19 @@ let smpImages = [];        // images[] from MCUmgr Image List (group 1, id 0)
 let lastRttMs = null;
 let pendingPing = null;    // { t0, resolve, timer } for NUS '?' latency
 let otaFlagPending = false;
+let activeTab = 'ota';
+let testerTarget = 'manikin'; // 'manikin' | 'aed'
+function freshTestState() {
+  return {
+    irVal: null, irGood: 0, irShallow: 0, irFail: 0, irPass: false,
+    breathOn: false, breathVal: 0, breathCount: 0, breathPass: false,
+    padsOn: false, padChest: null, padHip: null, padChestSeen: false, padHipSeen: false,
+    heartOn: false, heartVal: 0, heartPass: false,
+    aedPwrOn: false, aedPwrVal: 0, aedPwrCount: 0, aedPwrPass: false,
+    aedShkOn: false, aedShkVal: 0, aedShkCount: 0, aedShkPass: false
+  };
+}
+let ts = freshTestState();
 
 function icon(id, cls = 'ico') {
   return `<svg class="${cls}"><use href="#${id}"/></svg>`;
@@ -409,15 +603,20 @@ function renderBoardState() {
     const isAed = boardInfo ? boardInfo.deviceType === 2 : (dev?.name || '').startsWith('AED_');
     const devIco = isAed ? 'i-zap' : 'i-heart';
     const roleName = isAed ? 'AED Controller' : 'CPR Manikin';
+    const liveName = (boardInfo && boardInfo.name && boardInfo.name !== '?')
+      ? `${isAed ? 'AED' : 'CPR'}_${boardInfo.name}`
+      : dev.name;
+    const staleCacheNote = (boardInfo && liveName !== dev.name) ? ` · OS cache: ${dev.name}` : '';
+    $('devname').textContent = liveName;
     dot.className = 'dot on';
     hdr.className = 'badge ok';
     hdr.innerHTML = `${icon('i-bt','ico ico-sm')} Connected · slot0`;
     rb.className = 'running-banner slot0';
     $('rbIcon').innerHTML = icon(devIco, 'ico ico-lg');
     $('rbLabel').textContent = 'Currently Running on Board — Slot 0';
-    $('rbMain').textContent = `${dev.name} (${roleName})`;
+    $('rbMain').textContent = `${liveName} (${roleName})`;
     $('rbSub').textContent = boardInfo
-      ? `Training Mode (NUS) · Device ID ${boardInfo.deviceId} · Unit "${boardInfo.name}"`
+      ? `Training Mode (NUS) · Device ID ${boardInfo.deviceId} · Unit "${boardInfo.name}"${staleCacheNote}`
       : 'Training Mode (NUS) — click "Inspect Board" to read live announce packet.';
     const chips = [];
     chips.push(`<span class="chip" style="color:var(--ok)">${icon('i-check','ico ico-sm')} slot0 Active</span>`);
@@ -474,6 +673,110 @@ function renderBoardState() {
   $('hintPing').textContent = mode === 'smp' ? 'SMP Echo' : mode === 'nus' ? 'Announce RTT' : 'Echo / RTT ms';
 }
 
+function setTab(tab) {
+  activeTab = tab;
+  $('tabBtnOta').classList.toggle('active', tab === 'ota');
+  $('tabBtnTest').classList.toggle('active', tab === 'test');
+  $('tabOta').style.display = tab === 'ota' ? '' : 'none';
+  $('tabTest').style.display = tab === 'test' ? '' : 'none';
+}
+function setTesterTarget(tgt) {
+  testerTarget = tgt;
+  $('segManikin').classList.toggle('active', tgt === 'manikin');
+  $('segAed').classList.toggle('active', tgt === 'aed');
+  $('panelManikin').style.display = tgt === 'manikin' ? '' : 'none';
+  $('panelAed').style.display = tgt === 'aed' ? '' : 'none';
+  renderTester();
+}
+function setBadgePass(id, pass, label) {
+  const el = $(id);
+  el.className = pass ? 'badge ok' : 'badge muted';
+  el.textContent = label || (pass ? 'PASS ✓' : 'Pending');
+}
+function renderTester() {
+  const nusReady = mode === 'nus' && !!nusRxChar && !busy;
+  $('testReadyDot').style.display = nusReady ? '' : 'none';
+  const hint = $('testHintBar'), hintText = $('testHintText');
+  if (nusReady) {
+    hint.className = 'test-note ok';
+    const isAedDev = testerTarget === 'aed';
+    hintText.innerHTML = `Connected in Training Mode — live <b>${isAedDev ? 'AED' : 'Manikin'}</b> commands ready.`;
+  } else if (mode === 'smp') {
+    hint.className = 'test-note';
+    hintText.innerHTML = `Connected to <code>Manikin_OTA</code> (SMP mode). Reboot to <code>CPR_*</code> or <code>AED_*</code> to run hardware tests.`;
+  } else {
+    hint.className = 'test-note';
+    hintText.innerHTML = `Connect to <code>CPR_*</code> or <code>AED_*</code> in Training Mode (NUS) to run live hardware tests.`;
+  }
+
+  // Manikin cards
+  $('tcIr').classList.toggle('pass', ts.irPass);
+  setBadgePass('passIr', ts.irPass);
+  const irMap = { '-1': ['Recoil Fail (-1)', 'err'], '0': ['Idle (0)', ''], '1': ['Shallow (1)', 'warn'], '2': ['Good Depth (2)', 'ok'] };
+  const irSt = ts.irVal === null ? ['Waiting for compression...', ''] : (irMap[String(ts.irVal)] || [`Code ${ts.irVal}`, 'info']);
+  $('stIr').textContent = irSt[0];
+  $('stIr').className = 'tstatus' + (irSt[1] ? ' ' + irSt[1] : '');
+  $('cntIrGood').textContent = ts.irGood;
+  $('cntIrShallow').textContent = ts.irShallow;
+  $('cntIrFail').textContent = ts.irFail;
+
+  $('tcBreath').classList.toggle('pass', ts.breathPass);
+  $('tcBreath').classList.toggle('active-on', ts.breathOn);
+  setBadgePass('passBreath', ts.breathPass);
+  $('stBreath').textContent = ts.breathVal === 1 ? 'Breath Detected (1)' : (ts.breathOn ? 'Listening / Idle (0)' : 'Off / Idle');
+  $('stBreath').className = 'tstatus' + (ts.breathVal === 1 ? ' ok' : ts.breathOn ? ' info' : '');
+  $('cntBreath').textContent = ts.breathCount;
+
+  const padsPass = ts.padChestSeen && ts.padHipSeen;
+  const padsCount = (ts.padChestSeen ? 1 : 0) + (ts.padHipSeen ? 1 : 0);
+  $('tcPads').classList.toggle('pass', padsPass);
+  $('tcPads').classList.toggle('active-on', ts.padsOn);
+  setBadgePass('passPads', padsPass, padsPass ? 'PASS ✓' : (padsCount ? `${padsCount}/2 Seen` : 'Pending'));
+  const fmtPad = (lbl, v) => v === null ? [`${lbl}: –`, ''] : v === 1 ? [`${lbl}: Attached`, 'ok'] : [`${lbl}: Detached`, ''];
+  const [cTxt, cCls] = fmtPad('Chest', ts.padChest);
+  const [hTxt, hCls] = fmtPad('Hip', ts.padHip);
+  $('stPadChest').textContent = cTxt; $('stPadChest').className = 'tstatus' + (cCls ? ' ' + cCls : '');
+  $('stPadHip').textContent = hTxt; $('stPadHip').className = 'tstatus' + (hCls ? ' ' + hCls : '');
+
+  $('tcHeart').classList.toggle('pass', ts.heartPass);
+  $('tcHeart').classList.toggle('pulse-on', ts.heartVal === 1);
+  setBadgePass('passHeart', ts.heartPass);
+  $('stHeart').textContent = ts.heartVal === 1 ? 'Pulsing (1)' : 'Stopped (0)';
+  $('stHeart').className = 'tstatus' + (ts.heartVal === 1 ? ' ok' : '');
+
+  // AED cards
+  $('tcAedPwr').classList.toggle('pass', ts.aedPwrPass);
+  $('tcAedPwr').classList.toggle('active-on', ts.aedPwrVal === 1);
+  setBadgePass('passAedPwr', ts.aedPwrPass);
+  const pwrMap = { 0: ['Disabled (0)', ''], 1: ['Waiting Press (1)', 'info'], 2: ['Power On (2)', 'ok'] };
+  const pwrSt = pwrMap[ts.aedPwrVal] || [`State ${ts.aedPwrVal}`, ''];
+  $('stAedPwr').textContent = pwrSt[0]; $('stAedPwr').className = 'tstatus' + (pwrSt[1] ? ' ' + pwrSt[1] : '');
+  $('cntAedPwr').textContent = ts.aedPwrCount;
+
+  $('tcAedShk').classList.toggle('pass', ts.aedShkPass);
+  $('tcAedShk').classList.toggle('active-on', ts.aedShkVal === 1 || ts.aedShkVal === 2);
+  setBadgePass('passAedShk', ts.aedShkPass);
+  const shkMap = { 0: ['Disabled (0)', ''], 1: ['Waiting Press (1)', 'info'], 2: ['In Progress / Armed (2)', 'err'], 3: ['Delivered (3)', 'ok'] };
+  const shkSt = shkMap[ts.aedShkVal] || [`State ${ts.aedShkVal}`, ''];
+  $('stAedShk').textContent = shkSt[0]; $('stAedShk').className = 'tstatus' + (shkSt[1] ? ' ' + shkSt[1] : '');
+  $('cntAedShk').textContent = ts.aedShkCount;
+  [...$('shkStages').children].forEach((el, idx) => {
+    el.className = idx === ts.aedShkVal ? (idx === 2 ? 'cur-err' : idx === 3 ? 'cur-ok' : 'cur') : '';
+  });
+
+  // Enable/disable controls
+  const manEn = nusReady && testerTarget === 'manikin';
+  const aedEn = nusReady && testerTarget === 'aed';
+  $('btnStartAll').disabled = !nusReady;
+  $('btnStopAll').disabled = !nusReady;
+  $('btnBreathOn').disabled = !manEn; $('btnBreathOff').disabled = !manEn;
+  $('btnPadsOn').disabled = !manEn; $('btnPadsOff').disabled = !manEn;
+  $('btnHeartOn').disabled = !manEn; $('btnHeartOff').disabled = !manEn;
+  $('btnAedP1').disabled = !aedEn; $('btnAedP0').disabled = !aedEn;
+  $('btnAedS1').disabled = !aedEn; $('btnAedS0').disabled = !aedEn;
+  $('btnAedS2').disabled = !aedEn || ts.aedShkVal !== 2;
+}
+
 function refresh() {
   const canUpload = !!((ctrlChar || smpChar) && fw && !busy);
   $('btnGo').disabled = !canUpload;
@@ -482,6 +785,7 @@ function refresh() {
   $('btnSwitchOta').disabled = busy || mode !== 'nus' || !nusRxChar;
   $('btnReboot').disabled = busy || mode !== 'smp' || !smpChar;
   updateFileHint();
+  renderTester();
 }
 
 function updateFileHint() {
@@ -528,31 +832,78 @@ function waitStatus(timeoutMs = 30000) {
 }
 
 /* ---------- NUS Training Mode Notification Handler ---------- */
+function xorChecksum(dv, len) {
+  let cs = 0;
+  for (let i = 0; i < len; i++) cs ^= dv.getUint8(i);
+  return cs;
+}
 function onNusNotify(e) {
   const dv = e.target.value;
   if (!dv || dv.byteLength < 15) return;
   if (dv.getUint8(0) !== 0xC9 || dv.getUint8(1) !== 0xC2) return;
   const type = dv.getUint8(3);
-  const ts = dv.getUint32(4, true);
+  const pktLen = (type === 0x01 && dv.byteLength >= 20) ? 20 : 15;
+  if (dv.getUint8(pktLen - 1) !== xorChecksum(dv, pktLen - 1)) return;
+  const tsMs = dv.getUint32(4, true);
+  const val = dv.getInt8(10);
   const devId = [dv.getUint8(11), dv.getUint8(12), dv.getUint8(13)]
     .map(b => b.toString(16).padStart(2, '0').toUpperCase()).join(':');
 
   if (type === 0x01 && dv.byteLength >= 20) {
-    const battery = dv.getInt8(10);
     const nameBytes = [dv.getUint8(14), dv.getUint8(15), dv.getUint8(16), dv.getUint8(17)];
     const zeroIdx = nameBytes.indexOf(0);
     const unitName = td.decode(new Uint8Array(zeroIdx >= 0 ? nameBytes.slice(0, zeroIdx) : nameBytes));
     const deviceType = dv.getUint8(18);
-    boardInfo = { deviceType, name: unitName || '?', deviceId: devId, battery, uptimeMs: ts };
+    boardInfo = { deviceType, name: unitName || '?', deviceId: devId, battery: val, uptimeMs: tsMs };
+    setTesterTarget(deviceType === 2 ? 'aed' : 'manikin');
     if (pendingPing) {
       lastRttMs = Math.round(performance.now() - pendingPing.t0);
       clearTimeout(pendingPing.timer);
       const r = pendingPing.resolve; pendingPing = null; r(lastRttMs);
     }
-    log(`Announce: ${deviceType === 2 ? 'AED' : 'Manikin'} "${unitName}" (ID ${devId}), battery=${battery >= 0 ? battery + '%' : 'N/A'}, uptime=${fmtUptime(ts)}`, 'o');
+    log(`Announce: ${deviceType === 2 ? 'AED' : 'Manikin'} "${unitName}" (ID ${devId}), battery=${val >= 0 ? val + '%' : 'N/A'}, uptime=${fmtUptime(tsMs)}`, 'o');
     renderBoardState();
+  } else if (type === 0x02) {
+    ts.irVal = val;
+    if (val === 2) { ts.irGood++; ts.irPass = true; log('IR (0x02): Good compression (2)', 'o'); }
+    else if (val === 1) { ts.irShallow++; ts.irPass = true; log('IR (0x02): Shallow compression (1)', 'w'); }
+    else if (val === -1) { ts.irFail++; ts.irPass = true; log('IR (0x02): Recoil failed (-1)', 'e'); }
+    renderTester();
+  } else if (type === 0x05) {
+    ts.breathVal = val;
+    if (val === 1) { ts.breathCount++; ts.breathPass = true; log('Breath (0x05): Breath detected (1)', 'o'); }
+    else log('Breath (0x05): Idle (0)');
+    renderTester();
+  } else if (type === 0x06) {
+    ts.heartVal = val;
+    ts.heartOn = (val === 1);
+    if (val === 1) { ts.heartPass = true; log('Vibrator/Heart (0x06): Pulsing 72 bpm (1)', 'o'); }
+    else log('Vibrator/Heart (0x06): Stopped (0)');
+    renderTester();
+  } else if (type === 0x07) {
+    ts.padChest = val;
+    if (val === 1) { ts.padChestSeen = true; log('AED Pad Chest (0x07): Attached (1)', 'o'); }
+    else log('AED Pad Chest (0x07): Detached (0)');
+    renderTester();
+  } else if (type === 0x08) {
+    ts.padHip = val;
+    if (val === 1) { ts.padHipSeen = true; log('AED Pad Hip (0x08): Attached (1)', 'o'); }
+    else log('AED Pad Hip (0x08): Detached (0)');
+    renderTester();
+  } else if (type === 0x09) {
+    ts.aedPwrVal = val;
+    if (val === 2) { ts.aedPwrCount++; ts.aedPwrPass = true; log('AED Power (0x09): Power On (2)', 'o'); }
+    else if (val === 1) log('AED Power (0x09): Waiting press (1)', 'i');
+    else log('AED Power (0x09): Disabled (0)');
+    renderTester();
+  } else if (type === 0x0A) {
+    ts.aedShkVal = val;
+    if (val === 2) { ts.aedShkCount++; ts.aedShkPass = true; log('AED Shock (0x0A): In progress / Armed (2)', 'w'); }
+    else if (val === 3) { ts.aedShkPass = true; log('AED Shock (0x0A): Delivered (3)', 'o'); }
+    else if (val === 1) log('AED Shock (0x0A): Waiting press (1)', 'i');
+    else log('AED Shock (0x0A): Disabled (0)');
+    renderTester();
   } else if (type === 0x0B) {
-    const val = dv.getInt8(10);
     log(`Board ACK: PTYPE_OTA (0x0B) = ${val} — rebooting into slot1 (Manikin_OTA)...`, 'o');
     otaFlagPending = (val === 1);
     renderBoardState();
@@ -595,6 +946,7 @@ async function connect() {
         nusRxChar = await nusSvc.getCharacteristic(NUS_RX);
         mode = 'nus';
         otaFlagPending = false;
+        setTesterTarget((dev.name || '').startsWith('AED_') ? 'aed' : 'manikin');
         $('devproto').textContent = '(Training Mode — NUS)';
         $('renameBox').style.display = 'none';
         try {
@@ -641,6 +993,7 @@ async function connect() {
 function onDisc() {
   ctrlChar = null; dataChar = null; smpChar = null; nusRxChar = null; nusTxChar = null;
   mode = null; boardInfo = null; smpImages = []; lastRttMs = null;
+  ts.breathOn = false; ts.padsOn = false; ts.heartOn = false; ts.aedPwrOn = false; ts.aedShkOn = false;
   statusQueue.length = 0; otaStatusResolver = null;
   if (smpPending) { clearTimeout(smpPending.t); smpPending.rej(new Error('Device disconnected')); smpPending = null; }
   if (pendingPing) { clearTimeout(pendingPing.timer); pendingPing.resolve(null); pendingPing = null; }
@@ -657,6 +1010,72 @@ function onDisc() {
 
 $('btnConn').onclick = connect;
 $('btnDisc').onclick = () => dev && dev.gatt.disconnect();
+
+/* ---------- Hardware Tester Commands ---------- */
+async function sendNusCmd(cmd, label) {
+  if (!nusRxChar || busy) return false;
+  try {
+    await nusRxChar.writeValueWithoutResponse(te.encode(cmd));
+    log(`TX "${cmd}"${label ? ' (' + label + ')' : ''}`, 'i');
+    return true;
+  } catch (err) {
+    log(`TX "${cmd}" failed: ${err.message}`, 'e');
+    return false;
+  }
+}
+
+$('tabBtnOta').onclick = () => setTab('ota');
+$('tabBtnTest').onclick = () => setTab('test');
+$('segManikin').onclick = () => setTesterTarget('manikin');
+$('segAed').onclick = () => setTesterTarget('aed');
+
+$('btnBreathOn').onclick = async () => { if (await sendNusCmd('B1', 'Breath ON')) { ts.breathOn = true; renderTester(); } };
+$('btnBreathOff').onclick = async () => { if (await sendNusCmd('B0', 'Breath OFF')) { ts.breathOn = false; ts.breathVal = 0; renderTester(); } };
+$('btnPadsOn').onclick = async () => { if (await sendNusCmd('A1', 'Pads ON')) { ts.padsOn = true; renderTester(); } };
+$('btnPadsOff').onclick = async () => { if (await sendNusCmd('A0', 'Pads OFF')) { ts.padsOn = false; renderTester(); } };
+$('btnHeartOn').onclick = async () => { if (await sendNusCmd('H1', 'Vibrator ON')) { ts.heartOn = true; renderTester(); } };
+$('btnHeartOff').onclick = async () => { if (await sendNusCmd('H0', 'Vibrator OFF')) { ts.heartOn = false; renderTester(); } };
+
+$('btnAedP1').onclick = async () => { if (await sendNusCmd('P1', 'Power btn ON')) { ts.aedPwrOn = true; renderTester(); } };
+$('btnAedP0').onclick = async () => { if (await sendNusCmd('P0', 'Power btn OFF')) { ts.aedPwrOn = false; renderTester(); } };
+$('btnAedS1').onclick = async () => { if (await sendNusCmd('S1', 'Shock btn ON')) { ts.aedShkOn = true; renderTester(); } };
+$('btnAedS2').onclick = async () => { await sendNusCmd('S2', 'Shock delivered'); };
+$('btnAedS0').onclick = async () => { if (await sendNusCmd('S0', 'Shock btn OFF')) { ts.aedShkOn = false; renderTester(); } };
+
+$('btnStartAll').onclick = async () => {
+  if (testerTarget === 'aed') {
+    if (ts.aedPwrVal === 2) {
+      if (await sendNusCmd('S1', 'Start All')) { ts.aedShkOn = true; renderTester(); }
+    } else {
+      if (await sendNusCmd('P1', 'Start All')) { ts.aedPwrOn = true; renderTester(); }
+      log('AED note: press physical Power button to turn ON (2), then S1 can enable Shock.', 'i');
+    }
+    return;
+  }
+  const cmds = [['A1', 'Pads ON'], ['B1', 'Breath ON'], ['H1', 'Vibrator ON']];
+  for (const [c, lbl] of cmds) {
+    await sendNusCmd(c, 'Start All · ' + lbl);
+    await new Promise(r => setTimeout(r, 40));
+  }
+  ts.padsOn = true; ts.breathOn = true; ts.heartOn = true;
+  renderTester();
+};
+
+$('btnStopAll').onclick = async () => {
+  const cmds = testerTarget === 'aed' ? ['P0', 'S0'] : ['A0', 'B0', 'H0'];
+  for (const c of cmds) {
+    await sendNusCmd(c, 'Stop All');
+    await new Promise(r => setTimeout(r, 40));
+  }
+  ts.breathOn = false; ts.padsOn = false; ts.heartOn = false; ts.aedPwrOn = false; ts.aedShkOn = false;
+  renderTester();
+};
+
+$('btnResetTests').onclick = () => {
+  ts = freshTestState();
+  renderTester();
+  log('Hardware tester results cleared.', 'i');
+};
 
 /* ---------- Interactive Board Actions ---------- */
 async function inspectSmpSlots() {
@@ -969,6 +1388,7 @@ $('btnCopy').onclick = () => navigator.clipboard?.writeText($('log').innerText).
 
 step(0);
 renderBoardState();
+renderTester();
 log('Ready. Click "Connect to Device" to inspect the running slot & firmware.');
 </script>
 </body>
